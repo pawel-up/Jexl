@@ -13,9 +13,6 @@ const numericRegex = /^-?(?:(?:[0-9]*\.[0-9]+)|[0-9]+)$/
 const identRegex =
   /^[a-zA-Zа-яА-Я_\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF$][a-zA-Zа-яА-Я0-9_\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF$]*$/
 
-/** Matches escaped backslashes in string literals */
-const escEscRegex = /\\\\/
-
 /** Matches whitespace-only strings */
 const whitespaceRegex = /^\s*$/
 
@@ -387,10 +384,17 @@ export default class Lexer {
     if (!quote) {
       throw new Error('Cannot unquote empty string')
     }
-    const escQuoteRegex = new RegExp('\\\\' + quote, 'g')
-    return str
-      .substr(1, str.length - 2)
-      .replace(escQuoteRegex, quote)
-      .replace(escEscRegex, '\\')
+
+
+    const stringWithoutQuotes: string = str.substr(1, str.length - 2)
+    var unescapedString: string = ""
+
+    for (let i = 0; i < stringWithoutQuotes.length; ++i) {
+      if (stringWithoutQuotes[i] == '\\' && i+1 < stringWithoutQuotes.length && (stringWithoutQuotes[i+1] == '\\' || stringWithoutQuotes[i+1] == '"')) {
+        ++i
+      }
+      unescapedString += stringWithoutQuotes[i]
+    }
+    return unescapedString
   }
 }

@@ -194,7 +194,7 @@ test.group('Date - Formatting Functions', () => {
 
   test('FORMAT_DATE_TIME formats date and time together', async ({ assert }) => {
     const date = new Date('2025-07-03T14:30:45')
-    const result = await evalJexl('FORMAT_DATE_TIME(date, "medium", "short")', { date })
+    const result = await evalJexl('FORMAT_DATE_TIME(date, "medium", "short", "en-US")', { date })
 
     assert.isString(result)
     assert.isTrue((result as string).includes('Jul') || (result as string).includes('July'))
